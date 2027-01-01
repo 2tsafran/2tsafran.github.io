@@ -6,7 +6,7 @@ export const PILOTES=[{"id": "thierryengel","n": "Thierry Engel","c": ["#1d4ed8"
 {"id": "clementquatrain","n": "Clément Quatrain","c": ["#4b5f5c","#c9a13b"],"img": 1},
 {"id": "bricegermain","n": "Brice Germain","c": ["#e01b26","#d9b04a"],"img": 1},
 {"id": "ericjaussaud","n": "Eric Jaussaud","c": ["#f0691f","#1b1d22"],"img": 1,"alias": ["joss"]},
-{"id": "florentinjoyeaux","n": "Florentin Joyeaux","c": ["#c4a21c","#d81f2c"],"img": 1},
+{"id": "florentinjoyeaux","n": "Florentin Joyeaux","c": ["#c4a21c","#d81f2c"],"img": 1,"alias": ["joyeuxflorentin","florentinjoyeux"]},
 {"id": "etiennecollet","n": "Etienne Collet","c": ["#3a3d46","#f0432f"],"img": 1},
 {"id": "pierregeorgespandraud","n": "Pierre-Georges Pandraud","c": ["#b9bcc4","#2f7fc4"],"img": 1},
 {"id": "loicbonnin","n": "Loïc Bonnin","c": ["#d81f2c","#e3c52f"],"img": 1},

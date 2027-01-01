@@ -50,6 +50,10 @@ button:hover{background:#fff;color:#000}:focus-visible{outline:3px solid var(--a
 @media(max-width:860px){.tw,.hr{--gc:44px 60px minmax(0,1fr) 88px 84px}.r .k,.r .b,.r .tl,.hr .x{display:none}.r{height:56px;padding-right:10px}.r .ph{height:56px;width:60px}.r .ph img{width:104px;left:-22px}.r .nm{font-size:17px}.hr{padding-right:10px}.r .p{font-size:24px}.r .gp{font-size:16px}.r .nm .f{display:none}.r .nm{line-height:1.25}.r .nm small{display:block;margin:0;font-size:13px}.bar label{position:absolute;opacity:0;pointer-events:none}.bar select{flex:1}.bar .in{gap:8px}.st{width:100%;margin:0;font-size:14px}.bar b{display:none}}
 .nt{color:var(--g);margin:0 0 34px;max-width:70ch}
 dialog{border:0;border-radius:18px;background:#000;color:#fff;width:min(460px,calc(100vw - 24px));padding:24px}dialog::backdrop{background:#000b}dialog h2{margin:0 0 6px;font-size:26px;font-weight:900}dialog select{width:100%;border-radius:12px;margin:10px 0}dialog div{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pc:nth-child(1) em,#dj .m1{color:#f2c14e!important}.pc:nth-child(2) em,#dj .m2{color:#cfd6df!important}.pc:nth-child(3) em,#dj .m3{color:#dd8f55!important}.pc:nth-child(1){box-shadow:inset 0 6px #f2c14e}.pc:nth-child(2){box-shadow:inset 0 6px #cfd6df}.pc:nth-child(3){box-shadow:inset 0 6px #dd8f55}
+#js li:nth-child(1) b{color:#f2c14e}#js li:nth-child(2) b{color:#cfd6df}#js li:nth-child(3) b{color:#dd8f55}
+#dj{margin-bottom:46px}#dj table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#dj th{text-align:right;font-size:15px;color:var(--g);padding:0 8px 8px;font-weight:600}#dj td{text-align:right;padding:11px 8px;border-top:1px solid var(--l)}#dj th:nth-child(2),#dj td:nth-child(2){text-align:left;font-weight:700}#dj td:first-child{border-left:8px solid var(--c1,#4a4a58);text-align:center;font-weight:900;font-size:20px;width:58px}#dj td:last-child{font-weight:900;font-size:20px}#dj p{color:var(--g);margin:0 0 16px;max-width:65ch}#dj tr.me{background:#2b2b38}
+@media(max-width:700px){#dj .o{display:none}}
 #jr{padding:10px 0 60px}#jr h2{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:0 0 16px;font-weight:900}#js{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:14px;align-items:start}
 #js details{background:#22222d;border-radius:14px;overflow:hidden}#js summary{cursor:pointer;padding:16px 18px;font-weight:900;font-size:20px;min-height:44px}#js summary small{display:block;font-size:15px;font-weight:600;color:var(--g)}#js ol{list-style:none;margin:0;padding:0 0 8px}
 #js li{display:grid;grid-template-columns:38px minmax(0,1fr) 92px 84px;gap:8px;align-items:center;padding:9px 16px 9px 0;border-left:8px solid var(--c1,#4a4a58);border-top:1px solid var(--l)}@media(max-width:560px){#js li{grid-template-columns:28px minmax(0,1fr) 66px 70px;gap:6px;padding-right:10px;font-size:15px}}#js li b{font-style:italic;font-weight:900;font-size:20px;text-align:center}#js li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}#js li i{font-style:normal;text-align:right;color:var(--g)}#js li i.tb{color:#ea6bff;font-weight:900}
@@ -60,7 +64,7 @@ dialog{border:0;border-radius:18px;background:#000;color:#fff;width:min(460px,ca
 <section id="lv" hidden><div class="pod" id="pod"></div><p class="bt" id="bt"></p>
 <div class="hr"><span></span><span></span><span>Pilote</span><span class="x">Kart</span><span>Écart</span><span>Dernier tour</span><span class="x">Meilleur tour</span><span class="x">Tours</span></div>
 <div class="tw" id="tw"></div><p class="nt">Touche un pilote pour voir ses temps tour par tour et le comparer à un autre. Classement de la séance fourni par le live Apex Timing du circuit, avant contrôle et pénalités.</p></section>
-<section id="jr" hidden><h2 id="jh"></h2><div id="js"></div></section>
+<section id="jr" hidden><div id="dj" hidden><h2>Points du jour</h2><p id="dp1"></p><div id="dt"></div></div><h2 id="jh"></h2><div id="js"></div></section>
 </main>
 <style>
 #pa{width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:auto;background:var(--n)}#pa[open]{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr)}
@@ -75,7 +79,7 @@ dialog{border:0;border-radius:18px;background:#000;color:#fff;width:min(460px,ca
 <dialog id="pa" aria-label="Tour par tour"><button class="x" id="px" aria-label="Fermer">×</button><article class="pc" id="pp"><div><em></em><span></span><h2></h2><strong></strong></div></article><div class="bd"><dl id="pl"></dl><div class="cp"><label for="pq">Comparer avec</label><select id="pq"></select></div><svg id="pg" role="img" aria-label="Temps au tour"></svg><div id="pt"></div><div class="ac"><button id="pf"></button><button id="pn">Corriger le nom</button></div></div></dialog>
 <dialog id="dg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><label for="ds">C’est qui sur la photo ?</label><select id="ds"></select><div><button id="dc">Fermer</button></div></dialog>
 <script type="module">
-import{createApex,connect,history}from'./apex.js';import{demo}from'./demo.js';import{low,R,by,who as find,match}from'./noms.js';
+import{createApex,connect,history}from'./apex.js';import{demo}from'./demo.js';import{low,R,by,who as find,match}from'./noms.js';import{journee,regularite}from'./points.js';
 // Circuits du calendrier 2027 et port du live Apex
 const C=[['RKC',7910,['2027-02-06','2027-11-06']],['Mer, Cap Karting',7950,['2027-03-20']],['St-Benoît, Karting 45',8370,['2027-04-24','2027-09-26']],['Sotteville, Circuit de l’Europe',8200,['2027-05-22']],['Soucy',0,['2027-06-26']],['Belval',0,['2027-07-03']],['Le Mans Karting',7960,['2027-10-17']]];
 const $=i=>document.getElementById(i);
@@ -116,11 +120,15 @@ const vis=c=>{const l=h=>[1,3,5].reduce((a,i,k)=>a+parseInt(h.slice(i,i+2),16)*[
 async function past(id){if(mode!='live')return;try{const h=await history(C[$('ci').value][1],id),r=last?.rows.find(r=>r.id==id);if(r){h.forEach(l=>r.laps.set(l.n,{...r.laps.get(l.n),...l}));paint()}}catch{}}
 function panel(id){cur=id;cmp='';lastN=0;$('pp').who=null;const o=last.rows.filter(r=>r.id!=id).map(r=>[r.id,info(r).n]);
   $('pq').replaceChildren(...[['','Personne'],...o].map(([v,t])=>{const e=el('option','',t);e.value=v;return e}));$('pa').showModal();paint();past(id)}
+const moy=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function plus(r,L,pos){const o=[],g=JP?.find(p=>p.cle==r.id),P=L.map(l=>l.pos).filter(Boolean),h=L.map(l=>l.ms),z=regularite(h),k=h.slice(-3);if(last.race){const d=g?.s?.grille||start[r.id];if(d){o.push(['Départ','P'+d]);o.push(['Places',d==pos?'=':(d>pos?'+':'−')+Math.abs(d-pos)])}}
+  if(P.length){o.push(['Meilleure place','P'+Math.min(...P)]);if(last.race)o.push(['Tours en tête',P.filter(x=>x==1).length])}if(k.length==3&&h.length>4)o.push(['3 derniers tours',fm(Math.round(moy(k)))]);if(z!=null)o.push(['Régularité','± '+(z/1e3).toFixed(3)]);
+  const b=Math.min(...last.rows.map(x=>sec(x.v.blp?.t))),m=sec(r.v.blp?.t);if(m<1e9)o.push(['Au meilleur tour',m==b?'Le meilleur':'+'+(m-b).toFixed(3)]);if(g?.pts!=null&&last.race)o.push(['Points si fini là',g.pts.toLocaleString('fr-FR',{maximumFractionDigits:1})]);if(g)o.push(['Total du jour',g.total.toLocaleString('fr-FR',{maximumFractionDigits:1})]);return o}
 function paint(){const r=last?.rows.find(r=>r.id==cur);if(!r)return;const a=info(r),q=cmp&&last.rows.find(x=>x.id==cmp),b=q&&info(q),pos=last.rows.indexOf(r)+1,v=r.v,pp=$('pp');
   if(pp.who!=a.n){pp.who=a.n;pp.querySelector('img')?.remove();if(a.p?.img)pp.append(pic(a.p));pp.style.setProperty('--c1',a.c[0]);pp.style.setProperty('--c2',a.c[1])}
   const c=pp.firstChild.children;put(c[0],'P'+pos);put(c[1],a.p?a.p.f:'');put(c[2],a.p?a.p.l:a.n);put(c[3],v.no?.t?'Kart '+v.no.t:'');
   const L=[...r.laps.values()].sort((x,y)=>x.n-y.n),M=q?[...q.laps.values()].sort((x,y)=>x.n-y.n):[],best=Math.min(...L.map(l=>l.ms)),ok=L.filter(l=>l.n>1&&l.ms<best*1.15),avg=ok.reduce((s,l)=>s+l.ms,0)/ok.length;
-  $('pl').replaceChildren(...[['Écart',pos==1?(last.race?'Leader':'1er'):v.gap?.t?'+'+v.gap.t.replace(/^\+/,''):'–'],['Dernier tour',v.llp?.t||'–'],['Meilleur tour',v.blp?.t||'–'],['Moyenne',ok.length>1?fm(avg):'–'],['Tours',v.tlp?.t||'–']].map(([k,t])=>{const d=el('div');d.append(el('dt','',k),el('dd','',t));return d}));
+  $('pl').replaceChildren(...[['Écart',pos==1?(last.race?'Leader':'1er'):v.gap?.t?'+'+v.gap.t.replace(/^\+/,''):'–'],['Dernier tour',v.llp?.t||'–'],['Meilleur tour',v.blp?.t||'–'],['Moyenne',ok.length>1?fm(avg):'–'],['Tours',v.tlp?.t||'–'],...plus(r,L,pos)].map(([k,t])=>{const d=el('div');d.append(el('dt','',k),el('dd','',t));return d}));
   const on=!!a.p;$('pf').hidden=!on;if(on)put($('pf'),me==a.p.id?'Ne plus suivre':'Suivre ce pilote');
   plot(L,M,vis(a.c),q?(vis(b.c)==vis(a.c)?'#ffffff':vis(b.c)):'');
   if(!L.length){$('pt').replaceChildren(el('p','no','Aucun tour bouclé pour l’instant.'));return}
@@ -155,7 +163,17 @@ $('dc').onclick=()=>$('dg').close();$('px').onclick=()=>$('pa').close();$('pa').
 addEventListener('resize',()=>last&&draw(last));
 window.live2t={who,feed:d=>{stop();mode='essai';apex.feed(d)},live:()=>mode='live'};
 // Séances enregistrées par le robot les jours de course
-let sig='';async function jour(){if(framed)return;try{const g=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null),L=await g('seances/index.json');if(!L?.length)return;const d=L[L.length-1],J=await g(`seances/${d}.json`);if(!J?.seances.length||sig==J.maj)return;sig=J.maj;
+let sig='',JJ=null,JP=null,tj=0;
+// Points du jour : séances enregistrées + séance en cours, recalculés en direct
+function points(){const z=new Date,auj=[z.getFullYear(),z.getMonth()+1,z.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),rows=last?.rows||[],nm=r=>[r.v.dr?.t,r.first,r.last].filter(Boolean).join(' ');let base=JJ,enc=null;
+  if(rows.length&&rows.some(r=>r.v.blp?.t||r.v.tlp?.t)&&match(rows.map(nm),fix).chp){if(mode!='live'||JJ?.jour!=auj)base={seances:[]};const t=[last.title1,last.title2].join('|');if(!base.seances.some(s=>[s.t1,s.t2].join('|')==t&&s.fini))enc={t1:last.title1,t2:last.title2,race:last.race,fini:last.flag=='lf',l:rows.map(r=>({n:nm(r),b:r.v.blp?.t||'',t:parseInt(r.v.tlp?.t)||0,k:r.id}))},base={...base,seances:base.seances.filter(s=>[s.t1,s.t2].join('|')!=t)}}
+  if(!base?.seances.length&&!enc){$('dj').hidden=true;JP=null;return}
+  const J=journee(base,enc);if(enc){const ty=['F','M2','M1','E'];JP=rows.map(r=>{const w=enc.l.find(x=>x.k==r.id),p=J.find(p=>Object.values(p.seances).some(s=>s.ref==w.k));return p&&{cle:r.id,total:p.total,s:Object.values(p.seances).find(s=>s.ref==w.k),pts:p[Object.keys(p.seances).find(k=>p.seances[k].ref==w.k)]}}).filter(Boolean)}else JP=null;
+  const f=(v,d=1)=>v==null?'–':v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}),t=el('table'),h=el('tr');[['','']  ,['Pilote',''],['Essais','o'],['Manche 1','o'],['Manche 2','o'],['Finale','o'],['Bonus','o'],['Total','']].forEach(([x,c])=>h.append(el('th',c,x)));t.append(h);
+  J.forEach((p,i)=>{const r=el('tr',p.id==me?'me':''),c=by(p.id);if(c)r.style.setProperty('--c1',c.c[0]);r.append(el('td',i<3?'m'+(i+1):'',i+1),el('td','',p.n),el('td','o',p.seances.E?f(p.E):'–'),el('td','o',p.seances.M1?f(p.M1,0):'–'),el('td','o',p.seances.M2?f(p.M2,0):'–'),el('td','o',p.seances.F?f(p.F)+' '+p.lettre:'–'),el('td','o',p.bonus||''),el('td','',f(p.total)));t.append(r)});
+  put($('dp1'),(mode=='demo'?'Exemple sur la course de démo. ':enc?'Calculés en direct, comme si la séance s’arrêtait maintenant. ':'')+(base.officiel?'Résultats officiels.':'Provisoire, sans le bonus de poids.'));$('dt').replaceChildren(t);$('dj').hidden=false;$('jr').hidden=false}
+setInterval(()=>{try{points();if($('pa').open)paint()}catch(e){console.error(e)}},2500);
+async function jour(){if(framed)return;try{const g=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null),L=await g('seances/index.json');if(!L?.length)return;const d=L[L.length-1],J=await g(`seances/${d}.json`);if(!J?.seances.length||sig==J.maj)return;sig=J.maj;JJ={...J,jour:d};
   put($('jh'),J.lieu+', '+new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
   const S=[...J.seances].reverse(),op=new Set([...$('js').querySelectorAll('details[open]')].map(x=>x.dataset.k));
   $('js').replaceChildren(...S.map((s,i)=>{const m=match(s.l.map(x=>x.n),fix).p,x=el('details'),h=el('summary','',[s.t1,s.t2].filter(Boolean).join(', ')||'Séance');x.dataset.k=s.de;x.open=op.size?op.has(s.de):!i;h.append(el('small','',new Date(s.de).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(s.fini?'':', en cours ou interrompue')));

@@ -4,6 +4,7 @@ export const low=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCas
 export const R=PILOTES.map(p=>{const i=p.n.indexOf(' ');return{...p,f:p.n.slice(0,i),l:p.n.slice(i+1),tf:tok(p.n.slice(0,i)).join(''),tl:tok(p.n.slice(i+1)).join('')}}),by=id=>R.find(p=>p.id==id);
 export const who=(t,fix={})=>{const k=low(t).trim();if(k in fix)return{p:by(fix[k])};const a=tok(t),j=a.join('');if(!j)return{};
   const r=R.filter(p=>j.startsWith(p.tf)).map(p=>[p,j.slice(p.tf.length)]);
+  const al=R.find(p=>(p.alias||[]).some(a=>a==j&&a.length>6));if(al)return{p:al};
   const x=r.filter(([p,q])=>q&&p.tl.startsWith(q));if(x.length==1)return{p:x[0][0]};
   const y=r.filter(([,q])=>!q);if(y.length==1)return{p:y[0][0],sur:1};
   for(const p of R)if(j.includes(p.tl)){const q=j.replace(p.tl,'');if(!q)return{p,sur:1};if(q.includes(p.tf)||p.tf.startsWith(q))return{p}}

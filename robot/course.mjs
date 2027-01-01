@@ -14,7 +14,7 @@ const J=!essai&&fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{lieu:c.li
 const log=(...a)=>console.log(new Date().toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris'}),...a);
 let cur=null,dirty=false,saveAt=0,msgs=0;
 const tours=l=>l.reduce((s,x)=>s+x.t,0);
-function seen(s){msgs++;const l=s.rows.map(r=>({id:r.id,n:[r.v.dr?.t,r.first,r.last].filter(Boolean).join(' '),k:r.v.no?.t||'',b:r.v.blp?.t||'',g:r.v.gap?.t||'',t:parseInt(r.v.tlp?.t)||r.laps.size})).filter(x=>x.n);
+function seen(s){msgs++;const l=s.rows.map(r=>({id:r.id,n:[r.v.dr?.t,r.first,r.last].filter(Boolean).join(' '),k:r.v.no?.t||'',b:r.v.blp?.t||'',g:r.v.gap?.t||'',t:parseInt(r.v.tlp?.t)||r.laps.size,...(r.laps.size?{h:[...r.laps.values()].sort((a,b)=>a.n-b.n).map(x=>x.ms),hp:[...r.laps.values()].sort((a,b)=>a.n-b.n).map(x=>x.pos)}:{})})).filter(x=>x.n);
   if(!l.length)return;const T=tours(l),key=[s.title1,s.title2,s.race].join('|');
   // même séance si le titre est le même, avec des pilotes en commun, et que les tours n'ont pas reculé (reconnexion)
   const same=cur&&cur.key==key&&T>=cur.T&&l.some(x=>cur.ids.has(x.id+x.n));
@@ -28,7 +28,7 @@ function seen(s){msgs++;const l=s.rows.map(r=>({id:r.id,n:[r.v.dr?.t,r.first,r.l
   cur.o.l=l.map(({id,...x})=>x);dirty=true;
   if(s.flag=='lf'&&!cur.o.fini){cur.o.fini=true;saveAt=Date.now()+(+env.ATTENTE||120)*1e3;log('Arrivée')}}
 function save(){saveAt=0;if(!dirty)return;dirty=false;if(essai){log('Essai : séance du championnat reconnue, non enregistrée');return}
-  J.maj=new Date().toISOString();fs.writeFileSync(file,JSON.stringify(J,null,1));const L=JSON.parse(fs.readFileSync(idx));if(!L.includes(day))fs.writeFileSync(idx,JSON.stringify([...L,day].sort()));log(J.seances.length,'séances enregistrées');
+  J.maj=new Date().toISOString();fs.writeFileSync(file,JSON.stringify(J).replaceAll('{"n":','\n{"n":'));const L=JSON.parse(fs.readFileSync(idx));if(!L.includes(day))fs.writeFileSync(idx,JSON.stringify([...L,day].sort()));log(J.seances.length,'séances enregistrées');
   if(env.SANS_GIT)return;const git=(...a)=>execFileSync('git',a,{stdio:'inherit'});
   try{git('add','live/seances');git('commit','-m',`${c.lieu} ${day} : ${J.seances.length} séances`);for(let i=0;;i++)try{git('pull','--rebase');git('push');break}catch(e){if(i==3)throw e}}catch(e){log('Envoi raté, nouvel essai à la prochaine séance');dirty=true}}
 const apex=createApex(seen),stop=connect(c.port,d=>apex.feed(d),s=>log(c.lieu,s));
