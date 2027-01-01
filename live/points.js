@@ -73,7 +73,7 @@ export function journee(J,encours){
   if(fini&&J.fini!==false){const m=min(Object.values(best));L.filter(p=>p.ms==m).forEach(p=>{p.bonus+=JOURNEE;p.jour=true})}
   for(const p of L){p.calcul=p.E+p.M1+p.M2+p.F+p.bonus;p.officiel=J.officiel?.[p.id]??null;p.total=p.officiel??p.calcul}
   for(const id in J.officiel||{})if(!P[id])L.push({id,n:id,seances:{},tours:[],total:J.officiel[id],officiel:J.officiel[id],bonus:0});
-  return Object.assign(L.sort((a,b)=>b.total-a.total||a.ms-b.ms),{provisoire:!J.officiel})}
+  L.sort((a,b)=>b.total-a.total||a.ms-b.ms).forEach((p,i)=>p.rang=i+1);return Object.assign(L,{provisoire:!J.officiel})}
 // Statistiques d'un pilote sur une saison. J : une fiche par course (ou null s'il était absent)
 const moy=a=>{const b=a.filter(x=>x!=null&&isFinite(x));return b.length?b.reduce((x,y)=>x+y,0)/b.length:null},som=a=>a.reduce((x,y)=>x+(y||0),0);
 export const regularite=h=>{const a=(h||[]).slice(1).filter(Boolean);if(a.length<4)return null;const b=Math.min(...a),k=a.filter(x=>x<b*1.05),m=moy(k);return Math.sqrt(moy(k.map(x=>(x-m)**2)))};
@@ -84,6 +84,6 @@ export function stats(J){
     gain:{total:g.length?som(g):null,moyen:moy(g),m1:moy(gain(s('M1'))),m2:moy(gain(s('M2'))),f:moy(gain(F)),max:g.length?Math.max(...g):null,min:g.length?Math.min(...g):null,qf:moy(qf),qfMax:qf.length?Math.max(...qf):null,m12:moy(C.filter(c=>c.seances.M1&&c.seances.M2).map(c=>c.seances.M1.pos-c.seances.M2.pos))},
     poles:s('E').filter(x=>x.pos==1).length,top5q:s('E').filter(x=>x.pos<=5).length,bestQ:min(s('E').map(x=>x.pos)),vm:M.filter(x=>x.pos==1).length,pm:M.filter(x=>x.pos<=3).length,nm:M.length,
     finA:A.length,nf:F.length,v:A.filter(x=>x.pos==1).length,p2:A.filter(x=>x.pos==2).length,p3:A.filter(x=>x.pos==3).length,top5:A.filter(x=>x.pos<=5).length,bestF:min(F.map(x=>x.total)),pireF:F.length?Math.max(...F.map(x=>x.total)):0,
-    pts:{moy:moy(pts),max:pts.length?Math.max(...pts):null,min:pts.length?Math.min(...pts):null,E:moy(C.map(c=>c.E)),M:moy(C.filter(c=>c.M1!=null).map(c=>c.M1+c.M2)),F:moy(C.map(c=>c.F)),bonus:som(C.map(c=>c.bonus))},
+    jv:C.filter(c=>c.rang==1).length,jp:C.filter(c=>c.rang<=3).length,jr:moy(C.map(c=>c.rang)),pts:{moy:moy(pts),max:pts.length?Math.max(...pts):null,min:pts.length?Math.min(...pts):null,E:moy(C.map(c=>c.E)),M:moy(C.filter(c=>c.M1!=null).map(c=>c.M1+c.M2)),F:moy(C.map(c=>c.F)),bonus:som(C.map(c=>c.bonus))},
     mt:som(C.map(c=>c.tours?.length)),mj:C.filter(c=>c.jour).length,ecartPole:moy(s('E').map(x=>x.ecart)),reg:moy(toutes.map(x=>regularite(x.h))),nt:som(toutes.map(x=>x.t||x.h?.length)),tete:tours.filter(x=>x==1).length,top3:tours.length?tours.filter(x=>x<=3).length/tours.length:null,
     serie:J.map(c=>c?{q:c.seances.E?.pos??null,m1:c.seances.M1?.pos??null,m2:c.seances.M2?.pos??null,f:c.seances.F?.total??null}:null)}}
