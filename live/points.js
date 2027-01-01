@@ -39,6 +39,9 @@ export const lest=(kg,mini=MINI)=>kg>mini?(kg-mini)*KG:0;
 const ms=x=>{const m=/^(?:(\d+):)?(\d+(?:\.\d+)?)$/.exec(x||'');return m?Math.round(((+m[1]||0)*60+ +m[2])*1000):0};
 const min=a=>{const b=a.filter(Boolean);return b.length?Math.min(...b):0};
 const cap=s=>s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,c=>c.toUpperCase());
+// « GERMAIN BRICE » ou « Brice » : rend l'identifiant, le prénom et le nom. L'ordre nom / prénom est déduit des pilotes connus
+export function propres(noms,fix){const p=match(noms,fix).p,ok=p.map((q,i)=>q&&noms[i].toLowerCase().trim().startsWith(q.f.toLowerCase())),inv=ok.filter(x=>x===false).length>ok.filter(Boolean).length;
+  return noms.map((x,i)=>{if(p[i])return{id:p[i].id,p:p[i],f:p[i].f,l:p[i].l,n:p[i].n};const w=cap(x.trim().replace(/\.$/,'')).split(/\s+/),[l,f]=w.length<2?[w[0],'']:inv?[w[0],w.slice(1).join(' ')]:[w.slice(1).join(' '),w[0]];return{id:'zz'+tok(x).sort().join(''),p:null,f,l,n:(f+' '+l).trim()}})}
 // Type de séance d'après son titre (« ESSAIS CHRONOS 1 », « COURSE 1 GRP A », « COURSE 3 GRP B », « FINALE A »), sinon d'après l'ordre
 export function types(S){
   const vus={},R=S.map(s=>{const t=(s.t1+' '+s.t2).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(),g=/(?:GRP|GROUPE|GR|FINALE)\.?\s*([A-D1-4])\b/.exec(t)?.[1]||'';
@@ -52,8 +55,7 @@ export function types(S){
 // Une journée enregistrée par le robot. Rend un tableau de pilotes triés par points, avec le détail de chaque séance
 export function journee(J,encours){
   const brut=[...J.seances,...(encours?[encours]:[])].filter(s=>s.l.length),noms={};
-  const S=types(brut.map(s=>{const p=match(s.l.map(x=>x.n)).p,ok=p.map((q,i)=>q&&s.l[i].n.toLowerCase().trim().startsWith(q.f.toLowerCase())),inv=ok.filter(x=>x===false).length>ok.filter(Boolean).length;
-    return{...s,l:s.l.map((x,i)=>{const w=x.n.trim().replace(/\.$/,'').split(/\s+/),id=p[i]?.id||'zz'+tok(x.n).sort().join('');noms[id]=p[i]?.n||cap(inv&&w.length>1?[...w.slice(1),w[0]].join(' '):x.n.trim());return{...x,id,ms:ms(x.b)}})}}));
+  const S=types(brut.map(s=>{const q=propres(s.l.map(x=>x.n));return{...s,l:s.l.map((x,i)=>{noms[q[i].id]=q[i].n;return{...x,id:q[i].id,ms:ms(x.b)}})}}));
   const P={},get=id=>P[id]??={id,n:noms[id],E:0,M1:0,M2:0,F:0,bonus:0,tours:[],jour:false,seances:{},ms:0},of=t=>S.filter(s=>s.type==t),best={};
   // finales sans lettre : la mieux dotée en points de manche est la A
   for(const t of['E','M1','M2','F']){const g=of(t);if(!g.length)continue;
