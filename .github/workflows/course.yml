@@ -1,0 +1,36 @@
+name: Jour de course
+on:
+  schedule: # heures UTC. Deux départs : le second prend la suite du premier en fin d'après-midi
+    - cron: '40 10,15 6 2 *'
+    - cron: '40 10,15 20 3 *'
+    - cron: '40 10,15 24 4 *'
+    - cron: '40 10,15 22 5 *'
+    - cron: '40 10,15 26 6 *'
+    - cron: '40 10,15 3 7 *'
+    - cron: '40 10,15 26 9 *'
+    - cron: '40 10,15 17 10 *'
+    - cron: '40 10,15 6 11 *'
+  workflow_dispatch:
+    inputs:
+      port: {description: "Essai sur ce port Apex (vide : vraie course du jour)", default: ''}
+      minutes: {description: Durée en minutes, default: '5'}
+permissions: {contents: write}
+concurrency: {group: course, cancel-in-progress: false}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: mkdir -p /tmp/outils && cd /tmp/outils && npm init -y >/dev/null && npm i --no-audit --no-fund --ignore-scripts jsdom@26.1.0
+      - run: |
+          git config user.name "Robot 2T Safran"
+          git config user.email "robot@users.noreply.github.com"
+          [ "${{ github.event_name }}" = schedule ] && export MINUTES=$([ "$(date -u +%H)" -ge 15 ] && echo 150 || echo 340)
+          node robot/course.mjs
+        env:
+          OUTILS: /tmp/outils/package.json
+          ESSAI_PORT: ${{ inputs.port }}
+          MINUTES: ${{ inputs.minutes }}

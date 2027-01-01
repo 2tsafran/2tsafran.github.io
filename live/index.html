@@ -50,6 +50,9 @@ button:hover{background:#fff;color:#000}:focus-visible{outline:3px solid var(--a
 @media(max-width:860px){.tw,.hr{--gc:44px 60px minmax(0,1fr) 88px 84px}.r .k,.r .b,.r .tl,.hr .x{display:none}.r{height:56px;padding-right:10px}.r .ph{height:56px;width:60px}.r .ph img{width:104px;left:-22px}.r .nm{font-size:17px}.hr{padding-right:10px}.r .p{font-size:24px}.r .gp{font-size:16px}.r .nm .f{display:none}.r .nm{line-height:1.25}.r .nm small{display:block;margin:0;font-size:13px}.bar label{position:absolute;opacity:0;pointer-events:none}.bar select{flex:1}.bar .in{gap:8px}.st{width:100%;margin:0;font-size:14px}.bar b{display:none}}
 .nt{color:var(--g);margin:0 0 34px;max-width:70ch}
 dialog{border:0;border-radius:18px;background:#000;color:#fff;width:min(460px,calc(100vw - 24px));padding:24px}dialog::backdrop{background:#000b}dialog h2{margin:0 0 6px;font-size:26px;font-weight:900}dialog select{width:100%;border-radius:12px;margin:10px 0}dialog div{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#jr{padding:10px 0 60px}#jr h2{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:0 0 16px;font-weight:900}#js{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:14px;align-items:start}
+#js details{background:#22222d;border-radius:14px;overflow:hidden}#js summary{cursor:pointer;padding:16px 18px;font-weight:900;font-size:20px;min-height:44px}#js summary small{display:block;font-size:15px;font-weight:600;color:var(--g)}#js ol{list-style:none;margin:0;padding:0 0 8px}
+#js li{display:grid;grid-template-columns:38px minmax(0,1fr) 92px 84px;gap:8px;align-items:center;padding:9px 16px 9px 0;border-left:8px solid var(--c1,#4a4a58);border-top:1px solid var(--l)}#js li b{font-style:italic;font-weight:900;font-size:20px;text-align:center}#js li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}#js li i{font-style:normal;text-align:right;color:var(--g)}#js li i.tb{color:#ea6bff;font-weight:900}
 .em{padding:clamp(20px,5vw,60px) 0 60px;max-width:60ch}.em h2{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:0 0 10px;font-weight:900}
 </style>
 <main class="in">
@@ -57,6 +60,7 @@ dialog{border:0;border-radius:18px;background:#000;color:#fff;width:min(460px,ca
 <section id="lv" hidden><div class="pod" id="pod"></div><p class="bt" id="bt"></p>
 <div class="hr"><span></span><span></span><span>Pilote</span><span class="x">Kart</span><span>Écart</span><span>Dernier tour</span><span class="x">Meilleur tour</span><span class="x">Tours</span></div>
 <div class="tw" id="tw"></div><p class="nt">Touche un pilote pour voir ses temps tour par tour et le comparer à un autre. Classement de la séance fourni par le live Apex Timing du circuit, avant contrôle et pénalités.</p></section>
+<section id="jr" hidden><h2 id="jh"></h2><div id="js"></div></section>
 </main>
 <style>
 #pa{width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:auto;background:var(--n)}#pa[open]{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr)}
@@ -71,20 +75,13 @@ dialog{border:0;border-radius:18px;background:#000;color:#fff;width:min(460px,ca
 <dialog id="pa" aria-label="Tour par tour"><button class="x" id="px" aria-label="Fermer">×</button><article class="pc" id="pp"><div><em></em><span></span><h2></h2><strong></strong></div></article><div class="bd"><dl id="pl"></dl><div class="cp"><label for="pq">Comparer avec</label><select id="pq"></select></div><svg id="pg" role="img" aria-label="Temps au tour"></svg><div id="pt"></div><div class="ac"><button id="pf"></button><button id="pn">Corriger le nom</button></div></div></dialog>
 <dialog id="dg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><label for="ds">C’est qui sur la photo ?</label><select id="ds"></select><div><button id="dc">Fermer</button></div></dialog>
 <script type="module">
-import{createApex,connect,history}from'./apex.js';import{demo}from'./demo.js';import{PILOTES}from'./pilotes.js';
+import{createApex,connect,history}from'./apex.js';import{demo}from'./demo.js';import{low,R,by,who as find,match}from'./noms.js';
 // Circuits du calendrier 2027 et port du live Apex
 const C=[['RKC',7910,['2027-02-06','2027-11-06']],['Mer, Cap Karting',7950,['2027-03-20']],['St-Benoît, Karting 45',8370,['2027-04-24','2027-09-26']],['Sotteville, Circuit de l’Europe',8200,['2027-05-22']],['Soucy',0,['2027-06-26']],['Belval',0,['2027-07-03']],['Le Mans Karting',7960,['2027-10-17']]];
-const $=i=>document.getElementById(i),low=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),tok=s=>low(s).split(/[^a-z]+/).filter(Boolean);
+const $=i=>document.getElementById(i);
 const store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
-const R=PILOTES.map(p=>{const i=p.n.indexOf(' ');return{...p,f:p.n.slice(0,i),l:p.n.slice(i+1),tf:tok(p.n.slice(0,i)).join(''),tl:tok(p.n.slice(i+1)).join('')}}),by=id=>R.find(p=>p.id==id);
 let fix=store.get('live-noms',{}),me=store.get('live-suivi',''),mode='',stop=()=>{},last=null,sel=null,start={},els=new Map(),bestId='';
-// Reconnaît un pilote d'après le texte affiché par Apex. sur=1 : prénom seul
-const who=t=>{const k=low(t).trim();if(k in fix)return{p:by(fix[k])};const a=tok(t),j=a.join('');if(!j)return{};
-  const r=R.filter(p=>j.startsWith(p.tf)).map(p=>[p,j.slice(p.tf.length)]);
-  const x=r.filter(([p,q])=>q&&p.tl.startsWith(q));if(x.length==1)return{p:x[0][0]};
-  const y=r.filter(([,q])=>!q);if(y.length==1)return{p:y[0][0],sur:1};
-  for(const p of R)if(j.includes(p.tl)){const q=j.replace(p.tl,'');if(!q)return{p,sur:1};if(q.includes(p.tf)||p.tf.startsWith(q))return{p}}
-  const p=R.find(p=>(p.alias||[]).includes(j));return p?{p,sur:1}:{}};
+const who=t=>find(t,fix);
 const sec=t=>{const m=/^(?:(\d+):)?(\d+(?:\.\d+)?)$/.exec(t||'');return m?(+m[1]||0)*60+ +m[2]:1e9};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const pic=p=>{const i=new Image;i.src='../img/'+p.id+'.webp';i.alt='';return i};
@@ -157,5 +154,12 @@ $('ds').onchange=()=>{fix[low(sel.n).trim()]=$('ds').value;store.set('live-noms'
 $('dc').onclick=()=>$('dg').close();$('px').onclick=()=>$('pa').close();$('pa').onclick=e=>{if(e.target==$('pa'))$('pa').close()};$('pq').onchange=()=>{cmp=$('pq').value;paint();if(cmp)past(cmp)};$('pn').onclick=()=>open(cur);$('pf').onclick=()=>{const c=els.get(cur)?.who;me=me==c?'':c;store.set('live-suivi',me);draw(last)};
 addEventListener('resize',()=>last&&draw(last));
 window.live2t={who,feed:d=>{stop();mode='essai';apex.feed(d)},live:()=>mode='live'};
+// Séances enregistrées par le robot les jours de course
+let sig='';async function jour(){if(framed)return;try{const g=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null),L=await g('seances/index.json');if(!L?.length)return;const d=L[L.length-1],J=await g(`seances/${d}.json`);if(!J?.seances.length||sig==J.maj)return;sig=J.maj;
+  put($('jh'),J.lieu+', '+new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+  const S=[...J.seances].reverse(),op=new Set([...$('js').querySelectorAll('details[open]')].map(x=>x.dataset.k));
+  $('js').replaceChildren(...S.map((s,i)=>{const m=match(s.l.map(x=>x.n),fix).p,x=el('details'),h=el('summary','',[s.t1,s.t2].filter(Boolean).join(', ')||'Séance');x.dataset.k=s.de;x.open=op.size?op.has(s.de):!i;h.append(el('small','',new Date(s.de).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(s.fini?'':', en cours ou interrompue')));
+    const o=el('ol'),b=Math.min(...s.l.map(x=>sec(x.b)));s.l.forEach((w,k)=>{const r=el('li'),p=m[k];if(p)r.style.setProperty('--c1',p.c[0]);r.append(el('b','',k+1),el('span','',p?p.n:w.n),el('i',sec(w.b)==b?'tb':'',w.b||'–'),el('i','',k?w.g?(/^[\d.:]+$/.test(w.g)?'+'+w.g:w.g):'–':s.race?'Vainqueur':'1er'));o.append(r)});x.append(h,o);return x}));$('jr').hidden=false}catch{}}
+jour();setInterval(jour,12e4);
 framed?run():live();
 </script></body></html>

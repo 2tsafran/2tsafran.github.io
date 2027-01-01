@@ -47,7 +47,7 @@ export async function history(port,id){
 export function connect(port,onData,onState){
   let ws,stop=false,wait=1500,t;
   const open=()=>{if(stop)return;onState('connexion');
-    try{ws=new WebSocket('wss://live-data.apex-timing.com:'+(port+3)+'/')}catch{onState('bloque');return}
+    try{ws=new WebSocket(globalThis.APEX_URL||'wss://live-data.apex-timing.com:'+(port+3)+'/')}catch{onState('bloque');return}
     ws.onopen=()=>{wait=1500;onState('ouvert')};
     ws.onmessage=e=>onData(e.data);
     ws.onclose=()=>{if(stop)return;onState('coupe');t=setTimeout(open,wait);wait=Math.min(wait*1.7,20000)}};
