@@ -1,0 +1,15 @@
+name: Entretien
+# GitHub coupe les départs programmés après 60 jours sans activité : une trace par mois les garde actifs
+on:
+  schedule: [{cron: '20 5 1 * *'}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "Robot 2T Safran"
+          git config user.email "robot@users.noreply.github.com"
+          date -u +%F > robot/actif.txt && git add robot/actif.txt && git commit -m "Robot actif" && git push || true
