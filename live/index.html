@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live 2T Safran</title>
+<link rel="manifest" href="../app.webmanifest"><link rel="icon" href="../icone-192.png"><link rel="apple-touch-icon" href="../icone-apple.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="2T Safran"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('../sw.js').catch(()=>{})</script><style>
+@font-face{font-family:"Exo 2";src:url(../fonts/exo2.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Exo 2";src:url(../fonts/exo2-i.woff2) format("woff2");font-weight:100 900;font-style:italic}
+:root{color-scheme:dark;--n:#15151e;--k:#08080c;--l:#34343f;--g:#a9a9b8;--au:#e8b84e;--fl:#3a3a46}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--n);color:#fff;font:16px/1.4 "Exo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.in{width:min(1320px,100%);margin:auto;padding-inline:clamp(12px,3vw,36px)}
+button,select{font:700 16px/1 "Exo 2",system-ui,sans-serif;color:#fff;min-height:44px;border-radius:99px;border:2px solid #fff;background:#000;padding:0 18px;cursor:pointer}
+button:hover{background:#fff;color:#000}:focus-visible{outline:3px solid var(--au);outline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.bar{background:#000}.bar .in{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.bar b{flex:none;display:flex;gap:4px;width:44px;height:22px;transform:skewX(-24deg);margin-inline:5px}.bar b i{flex:1;background:var(--au)}.bar b i+i{background:#fff}
+.bar label{font-weight:700}.st{display:flex;align-items:center;gap:9px;margin-left:auto;font-weight:700}.st::before{content:"";width:12px;height:12px;border-radius:50%;background:#77778a}
+.st.on::before{background:#2fe06f;animation:p 1.6s infinite}.st.bad::before{background:#ff3b3b}@keyframes p{50%{opacity:.3}}
+.hd{border-top:10px solid var(--fl);transition:border-color .5s;background:linear-gradient(color-mix(in srgb,var(--fl) 26%,var(--n)),var(--n))}
+.hd .in{display:flex;justify-content:space-between;align-items:end;gap:8px 30px;flex-wrap:wrap;padding-block:clamp(16px,2.6vw,34px) 14px}
+.hd p{margin:0;color:#d6d6e0}.hd h1{margin:0;font-size:clamp(38px,7vw,92px);line-height:.95;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.015em}
+.ck{text-align:right}.ck strong{display:block;font-size:clamp(28px,4.4vw,58px);line-height:1;font-weight:900}.ck span{font-weight:700}
+.al{background:var(--au);color:#000;font-weight:700}.al .in{padding-block:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.al button{background:#000;border-color:#000;min-height:40px}
+</style>
+<div class="bar"><div class="in"><a href="../" aria-label="Retour au championnat" style="display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:700;text-decoration:none"><b aria-hidden="true"><i></i><i></i></b>Championnat</a><label for="ci">Circuit</label><select id="ci"></select><button id="dm"></button><span class="st" id="st" role="status"></span></div></div>
+<div class="al" id="al" hidden><div class="in"><span id="alt"></span></div></div>
+<header class="hd" id="hd"><div class="in"><div><p id="t1"></p><h1 id="t2">En attente</h1><p id="tr"></p></div><div class="ck"><strong id="ck"></strong><span id="fl"></span></div></div></header>
+<style>
+.pod{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.pc{position:relative;height:clamp(150px,23vw,310px);border-radius:16px;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,color-mix(in srgb,var(--c1) 22%,#000),var(--c1))}
+.pc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--c2) 1.5px,#0000 1.8px) 0 0/9px 9px;opacity:.55;-webkit-mask:linear-gradient(90deg,#0000 35%,#000);mask:linear-gradient(90deg,#0000 35%,#000)}
+.pc img{position:absolute;right:-9%;bottom:-12%;height:112%;z-index:-1}.pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000c,#0000 62%)}
+.pc div{position:absolute;left:clamp(12px,1.7vw,24px);top:clamp(10px,1.4vw,20px);bottom:clamp(10px,1.4vw,18px);display:flex;flex-direction:column}
+.pc em{font-size:clamp(34px,6vw,86px);line-height:.9;font-weight:900}.pc span{font-size:clamp(14px,1.5vw,20px)}.pc h2{margin:0;font-size:clamp(17px,2.3vw,34px);line-height:1.05;font-weight:900}.pc strong{margin-top:auto;font-size:clamp(17px,2.1vw,30px);font-weight:900}
+@media(max-width:640px){.pod{grid-template-columns:1fr 1fr;gap:8px}.pc:first-child{grid-column:1/3;height:210px}.pc{height:150px}.pc:first-child em{font-size:64px}.pc:first-child h2{font-size:28px}}
+.bt{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 18px;border-radius:12px;background:#a513c9;font-weight:700}.bt strong{font-size:22px;font-weight:900;margin-left:auto}
+.tw,.hr{display:grid;--gc:54px 74px minmax(0,1fr) 62px 104px 112px 112px 60px;}
+.hr{grid-template-columns:var(--gc);color:var(--g);font-size:14px;font-weight:600;padding:0 14px 6px 0}.hr span:nth-child(n+4){text-align:right}
+.tw{display:block;position:relative;margin-bottom:22px;transition:height .4s}
+.r{position:absolute;left:0;right:0;height:60px;padding:0 14px 0 0;display:grid;grid-template-columns:var(--gc);align-items:center;text-align:left;border:0;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 62%,#000) 0,#22222d 46%);transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .4s;min-height:0;font-weight:600;color:#fff}
+.r:hover{background:linear-gradient(90deg,var(--c1),#32323f 46%);color:#fff}.r.me{box-shadow:inset 0 0 0 3px var(--au)}
+.r .p{font-size:28px;font-weight:900;font-style:italic;text-align:center}.r .ph{height:60px;width:74px;overflow:hidden;position:relative}.r .ph img{position:absolute;width:118px;left:-22px;top:1px}
+.r .ph i{position:absolute;left:12px;top:5px;width:50px;height:50px;border-radius:50%;background:#0006;display:grid;place-items:center;font-weight:900;font-style:normal;font-size:18px}
+.r .nm{line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px}.r .nm b{font-weight:900}.r .nm small{font-weight:900;font-size:14px;margin-left:10px}.up{color:#3df07c}.dn{color:#ff6b6b}
+.r .k,.r .gp,.r .l,.r .b,.r .tl{text-align:right}.r .k span{display:inline-block;min-width:40px;text-align:center;background:#fff;color:#000;border-radius:6px;padding:3px 6px;font-weight:900}
+.r .gp{font-weight:900;font-size:18px}.r .l.ti{color:#3df07c}.r .l.tb,.r .b.tb{color:#ea6bff;font-weight:900}.r .tl{color:var(--g)}
+.r.pass::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000,#ffffff4d,#0000);animation:sw .9s forwards}@keyframes sw{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.r.gain{outline:3px solid #3df07c;outline-offset:-3px}.r.fin .p::after{content:"";display:block;height:6px;margin:1px 11px 0;background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 0/6px 6px}
+@media(max-width:860px){.tw,.hr{--gc:44px 60px minmax(0,1fr) 88px 84px}.r .k,.r .b,.r .tl,.hr .x{display:none}.r{height:56px;padding-right:10px}.r .ph{height:56px;width:60px}.r .ph img{width:104px;left:-22px}.r .nm{font-size:17px}.hr{padding-right:10px}.r .p{font-size:24px}.r .gp{font-size:16px}.r .nm .f{display:none}.r .nm{line-height:1.25}.r .nm small{display:block;margin:0;font-size:13px}.bar label{position:absolute;opacity:0;pointer-events:none}.bar select{flex:1}.bar .in{gap:8px}.st{width:100%;margin:0;font-size:14px}.bar b{display:none}}
+.nt{color:var(--g);margin:0 0 34px;max-width:70ch}
+dialog{border:0;border-radius:18px;background:#000;color:#fff;width:min(460px,calc(100vw - 24px));padding:24px}dialog::backdrop{background:#000b}dialog h2{margin:0 0 6px;font-size:26px;font-weight:900}dialog select{width:100%;border-radius:12px;margin:10px 0}dialog div{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.em{padding:clamp(20px,5vw,60px) 0 60px;max-width:60ch}.em h2{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:0 0 10px;font-weight:900}
+</style>
+<main class="in">
+<section class="em" id="em" hidden><h2 id="eh"></h2><p id="ep"></p></section>
+<section id="lv" hidden><div class="pod" id="pod"></div><p class="bt" id="bt"></p>
+<div class="hr"><span></span><span></span><span>Pilote</span><span class="x">Kart</span><span>Écart</span><span>Dernier tour</span><span class="x">Meilleur tour</span><span class="x">Tours</span></div>
+<div class="tw" id="tw"></div><p class="nt">Touche un pilote pour voir ses temps tour par tour et le comparer à un autre. Classement de la séance fourni par le live Apex Timing du circuit, avant contrôle et pénalités.</p></section>
+</main>
+<style>
+#pa{width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:auto;background:var(--n)}#pa[open]{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr)}
+#pa div{margin:0;display:block}#pa .pc{height:100%;min-height:420px;border-radius:0}#pa .pc div{display:flex}#pa .pc img{height:74%;right:-22%;bottom:-3%}
+#pa .bd{padding:22px clamp(16px,2.4vw,28px) 26px}#pa .x{position:sticky;float:right;top:14px;z-index:3;background:#fff;color:#000;border:0;width:44px;padding:0;font-size:22px;margin:14px 14px 0 0;grid-column:2;grid-row:1;justify-self:end;align-self:start}#pa .bd{grid-column:2;grid-row:1}
+#pa dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 50px 16px 0}#pa dt{color:var(--g);font-size:14px}#pa dd{margin:0;font-size:24px;font-weight:900}
+#pa .cp{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#pa .cp select{flex:1 1 180px}#pa svg{display:block;width:100%;height:220px;margin:14px 0 6px}#pa text{fill:var(--g);font:600 13px "Exo 2",sans-serif}
+#pa table{width:100%;border-collapse:collapse;font-size:16px}#pa th{font-size:14px;color:var(--g);font-weight:600}#pa th,#pa td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--l)}#pa th:first-child,#pa td:first-child{text-align:left}#pa td:nth-child(2){font-weight:900}#pa .p{color:#ea6bff}#pa .g{color:#3df07c}#pa .new td{animation:nw 2s}@keyframes nw{from{background:#e8b84e66}}
+#pa .ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#pa .no{color:var(--g)}
+@media(max-width:760px){#pa[open]{display:block}#pa .pc{height:190px;min-height:0}#pa .pc img{height:118%;right:-8%;bottom:-16%}#pa dl{margin-right:0;gap:8px 22px}#pa dd{font-size:21px}#pa .x{margin-bottom:-58px}#pa .pc img{right:6%}#pa table{font-size:15px}#pa th,#pa td{padding:8px 3px}#pa .q th:nth-child(3),#pa .q td:nth-child(3){display:none}}
+</style>
+<dialog id="pa" aria-label="Tour par tour"><button class="x" id="px" aria-label="Fermer">×</button><article class="pc" id="pp"><div><em></em><span></span><h2></h2><strong></strong></div></article><div class="bd"><dl id="pl"></dl><div class="cp"><label for="pq">Comparer avec</label><select id="pq"></select></div><svg id="pg" role="img" aria-label="Temps au tour"></svg><div id="pt"></div><div class="ac"><button id="pf"></button><button id="pn">Corriger le nom</button></div></div></dialog>
+<dialog id="dg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><label for="ds">C’est qui sur la photo ?</label><select id="ds"></select><div><button id="dc">Fermer</button></div></dialog>
+<script type="module">
+import{createApex,connect,history}from'./apex.js';import{demo}from'./demo.js';import{PILOTES}from'./pilotes.js';
+// Circuits du calendrier 2027 et port du live Apex
+const C=[['RKC',7910,['2027-02-06','2027-11-06']],['Mer, Cap Karting',7950,['2027-03-20']],['St-Benoît, Karting 45',8370,['2027-04-24','2027-09-26']],['Sotteville, Circuit de l’Europe',8200,['2027-05-22']],['Soucy',0,['2027-06-26']],['Belval',0,['2027-07-03']],['Le Mans Karting',7960,['2027-10-17']]];
+const $=i=>document.getElementById(i),low=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),tok=s=>low(s).split(/[^a-z]+/).filter(Boolean);
+const store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
+const R=PILOTES.map(p=>{const i=p.n.indexOf(' ');return{...p,f:p.n.slice(0,i),l:p.n.slice(i+1),tf:tok(p.n.slice(0,i)).join(''),tl:tok(p.n.slice(i+1)).join('')}}),by=id=>R.find(p=>p.id==id);
+let fix=store.get('live-noms',{}),me=store.get('live-suivi',''),mode='',stop=()=>{},last=null,sel=null,start={},els=new Map(),bestId='';
+// Reconnaît un pilote d'après le texte affiché par Apex. sur=1 : prénom seul
+const who=t=>{const k=low(t).trim();if(k in fix)return{p:by(fix[k])};const a=tok(t),j=a.join('');if(!j)return{};
+  const r=R.filter(p=>j.startsWith(p.tf)).map(p=>[p,j.slice(p.tf.length)]);
+  const x=r.filter(([p,q])=>q&&p.tl.startsWith(q));if(x.length==1)return{p:x[0][0]};
+  const y=r.filter(([,q])=>!q);if(y.length==1)return{p:y[0][0],sur:1};
+  for(const p of R)if(j.includes(p.tl)){const q=j.replace(p.tl,'');if(!q)return{p,sur:1};if(q.includes(p.tf)||p.tf.startsWith(q))return{p}}
+  const p=R.find(p=>(p.alias||[]).includes(j));return p?{p,sur:1}:{}};
+const sec=t=>{const m=/^(?:(\d+):)?(\d+(?:\.\d+)?)$/.exec(t||'');return m?(+m[1]||0)*60+ +m[2]:1e9};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pic=p=>{const i=new Image;i.src='../img/'+p.id+'.webp';i.alt='';return i};
+const put=(e,t)=>{if(e.textContent!=t)e.textContent=t};
+const FL={lg:['Piste verte','#1fbf5b'],ly:['Drapeau jaune','#ffd21f'],lr:['Séance arrêtée','#e0262f'],lf:['Arrivée','#ffffff']};
+function draw(s){last=s;const rows=s.rows;if(s.fresh){start={};if($('pa').open&&!s.rows.some(r=>r.id==cur))$('pa').close();els.forEach(e=>e.remove());els.clear();$('pod').replaceChildren()}
+  const on=rows.length>0;$('lv').hidden=!on;$('em').hidden=on;
+  const f=FL[s.flag]||['','#3a3a46'];$('hd').style.setProperty('--fl',f[1]);put($('fl'),f[0]);put($('t1'),s.title1||(mode=='demo'?'':C[$('ci').value][0]));put($('t2'),s.title2||(on?'En piste':'En attente'));put($('tr'),s.track);tick();
+  if(!on){empty();return}
+  const W=rows.map(r=>{const name=[r.v.dr?.t,r.first,r.last].filter(Boolean).join(' ');return{r,name,...who(name)}}),sure=W.filter(w=>w.p).length,chp=sure>=4;
+  const used=new Set;for(const w of W){if(w.p&&((w.sur&&!chp)||used.has(w.p.id)))w.p=null;if(w.p)used.add(w.p.id)}
+  let b=1e9,bw=null;for(const w of W){const t=sec(w.r.v.blp?.t);if(t<b){b=t;bw=w}}
+  const H=innerWidth<=860?62:66,lead=W[0];$('tw').style.height=rows.length*H-6+'px';
+  W.forEach((w,i)=>{const{r,p}=w,v=r.v,pos=i+1;let e=els.get(r.id);
+    if(!e){e=el('button','r');e.type='button';e.innerHTML='<span class="p"></span><span class="ph"></span><span class="nm"></span><span class="k"><span></span></span><span class="gp"></span><span class="l"></span><span class="b"></span><span class="tl"></span>';e.onclick=()=>panel(r.id);els.set(r.id,e);$('tw').append(e);start[r.id]=pos;e.pos=pos}
+    const id=p?p.id:'?'+w.name;if(e.who!=id){e.who=id;e.style.setProperty('--c1',p?p.c[0]:'#4a4a58');const h=e.querySelector('.ph');h.replaceChildren(p?.img?pic(p):el('i','',(p?p.f[0]+p.l[0]:w.name.slice(0,2)).toUpperCase()));
+      e.nm=p?[el('span','f',p.f+' '),el('b','',p.l)]:[el('b','',w.name||'Kart '+(v.no?.t||'?'))]}
+    e.style.transform=`translateY(${i*H}px)`;const g=start[r.id]-pos;if(pos<e.pos){e.classList.add('gain');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('gain'),1300)}e.pos=pos;
+    const gk=s.race&&g?g:0;if(e.g!==gk||e.nw!=id){e.g=gk;e.nw=id;e.querySelector('.nm').replaceChildren(...e.nm,...(gk?[el('small',gk>0?'up':'dn',(gk>0?'▲ ':'▼ ')+Math.abs(gk))]:[]))}
+    if(r.pass&&r.pass!=e.ps){e.ps=r.pass;e.classList.remove('pass');void e.offsetWidth;e.classList.add('pass')}
+    e.classList.toggle('me',!!p&&p.id==me);e.classList.toggle('fin',v.sta?.c=='sf');
+    const c=e.children;put(c[0],pos);put(c[3].firstChild,v.no?.t||'');put(c[4],i?(v.gap?.t?(/^[\d.:]+$/.test(v.gap.t)?'+'+v.gap.t:v.gap.t):''):s.race?'Leader':'1er');put(c[5],v.llp?.t||'');c[5].className='l '+(['ti','tb'].includes(v.llp?.c)?v.llp.c:'');put(c[6],v.blp?.t||'');c[6].className='b'+(w==bw?' tb':'');put(c[7],v.tlp?.t||'')});
+  for(const[k,e]of els)if(!rows.some(r=>r.id==k)){e.remove();els.delete(k)}
+  const P=$('pod');W.slice(0,3).forEach((w,i)=>{let d=P.children[i];if(!d){d=el('article','pc');d.innerHTML='<div><em></em><span></span><h2></h2><strong></strong></div>';P.append(d)}
+    const p=w.p,id=p?p.id:w.name;if(d.who!=id){d.who=id;d.querySelector('img')?.remove();d.style.setProperty('--c1',p?p.c[0]:'#4a4a58');d.style.setProperty('--c2',p?p.c[1]:'#8b8b98');if(p?.img)d.append(pic(p))}
+    const c=d.firstChild.children;put(c[0],'P'+(i+1));put(c[1],p?p.f:'');put(c[2],p?p.l:w.name);put(c[3],i?(w.r.v.gap?.t?'+'+w.r.v.gap.t.replace(/^\+/,''):''):w.r.v.blp?.t&&!s.race?w.r.v.blp.t:s.race?'En tête':'')});while(P.children.length>Math.min(3,W.length))P.lastChild.remove();
+  if($('pa').open)paint();$('bt').hidden=!bw;if(bw){const n=bw.p?bw.p.n:bw.name;if($('bt').dataset.k!=n+b){$('bt').dataset.k=n+b;$('bt').replaceChildren(el('span','','Meilleur tour de la séance'),el('span','',n),el('strong','',bw.r.v.blp.t))}}}
+// Fiche tour par tour
+let cur=null,cmp='',lastN=0;const fm=ms=>{const m=Math.floor(ms/6e4),x=((ms%6e4)/1e3).toFixed(3);return m?m+':'+x.padStart(6,'0'):x};
+const info=r=>{const e=els.get(r.id),p=by(e?.who),n=[r.v.dr?.t,r.first,r.last].filter(Boolean).join(' ')||'Kart '+(r.v.no?.t||'?');return{p,n:p?p.n:n,c:p?p.c:['#8b8b98','#c9c9d4']}};
+const vis=c=>{const l=h=>[1,3,5].reduce((a,i,k)=>a+parseInt(h.slice(i,i+2),16)*[.3,.59,.11][k],0);return l(c[0])>75?c[0]:l(c[1])>75?c[1]:'#c9c9d4'};
+async function past(id){if(mode!='live')return;try{const h=await history(C[$('ci').value][1],id),r=last?.rows.find(r=>r.id==id);if(r){h.forEach(l=>r.laps.set(l.n,{...r.laps.get(l.n),...l}));paint()}}catch{}}
+function panel(id){cur=id;cmp='';lastN=0;$('pp').who=null;const o=last.rows.filter(r=>r.id!=id).map(r=>[r.id,info(r).n]);
+  $('pq').replaceChildren(...[['','Personne'],...o].map(([v,t])=>{const e=el('option','',t);e.value=v;return e}));$('pa').showModal();paint();past(id)}
+function paint(){const r=last?.rows.find(r=>r.id==cur);if(!r)return;const a=info(r),q=cmp&&last.rows.find(x=>x.id==cmp),b=q&&info(q),pos=last.rows.indexOf(r)+1,v=r.v,pp=$('pp');
+  if(pp.who!=a.n){pp.who=a.n;pp.querySelector('img')?.remove();if(a.p?.img)pp.append(pic(a.p));pp.style.setProperty('--c1',a.c[0]);pp.style.setProperty('--c2',a.c[1])}
+  const c=pp.firstChild.children;put(c[0],'P'+pos);put(c[1],a.p?a.p.f:'');put(c[2],a.p?a.p.l:a.n);put(c[3],v.no?.t?'Kart '+v.no.t:'');
+  const L=[...r.laps.values()].sort((x,y)=>x.n-y.n),M=q?[...q.laps.values()].sort((x,y)=>x.n-y.n):[],best=Math.min(...L.map(l=>l.ms)),ok=L.filter(l=>l.n>1&&l.ms<best*1.15),avg=ok.reduce((s,l)=>s+l.ms,0)/ok.length;
+  $('pl').replaceChildren(...[['Écart',pos==1?(last.race?'Leader':'1er'):v.gap?.t?'+'+v.gap.t.replace(/^\+/,''):'–'],['Dernier tour',v.llp?.t||'–'],['Meilleur tour',v.blp?.t||'–'],['Moyenne',ok.length>1?fm(avg):'–'],['Tours',v.tlp?.t||'–']].map(([k,t])=>{const d=el('div');d.append(el('dt','',k),el('dd','',t));return d}));
+  const on=!!a.p;$('pf').hidden=!on;if(on)put($('pf'),me==a.p.id?'Ne plus suivre':'Suivre ce pilote');
+  plot(L,M,vis(a.c),q?(vis(b.c)==vis(a.c)?'#ffffff':vis(b.c)):'');
+  if(!L.length){$('pt').replaceChildren(el('p','no','Aucun tour bouclé pour l’instant.'));return}
+  const t=el('table',q?'q':''),h=el('tr');['Tour','Temps','Au meilleur','Place',...(q?[b.p?b.p.l:b.n,'Différence']:[])].forEach(x=>h.append(el('th','',x)));t.append(h);
+  const nw=L[L.length-1].n;[...L].reverse().forEach(l=>{const w=el('tr',lastN&&l.n==nw&&nw!=lastN?'new':''),d=l.ms-best,o=M.find(m=>m.n==l.n);
+    w.append(el('td','',l.n),el('td',l.ms==best?'p':l.c=='g'||l.c=='p'?'g':'',fm(l.ms)),el('td','',d?'+'+(d/1e3).toFixed(3):'Meilleur'),el('td','',l.pos?'P'+l.pos:'–'));
+    if(q){const k=o?(l.ms-o.ms)/1e3:null;w.append(el('td','',o?fm(o.ms):'–'),el('td',k<0?'g':'',k==null?'–':(k>0?'+':'−')+Math.abs(k).toFixed(3)))}t.append(w)});
+  lastN=nw;$('pt').replaceChildren(t)}
+function plot(L,M,c,d){const s=$('pg');s.style.display=L.length>1?'block':'none';if(L.length<2)return;const w=s.clientWidth||600,h=220,l=66,r=14,tp=16,b=26,A=[...L,...M],mn=Math.min(...A.map(x=>x.ms)),srt=A.map(x=>x.ms).sort((x,y)=>x-y),mx=Math.max(mn+800,Math.min(srt[srt.length-1],srt[Math.floor(srt.length*.8)]*1.02)),n0=Math.min(...A.map(x=>x.n)),n1=Math.max(...A.map(x=>x.n)),X=n=>l+(n-n0)*(w-l-r)/(n1-n0||1),Y=v=>tp+(Math.min(v,mx)-mn)/(mx-mn)*(h-tp-b);let o='';
+  for(let i=0;i<4;i++){const v=mn+(mx-mn)*i/3;o+=`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#34343f"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${fm(Math.round(v/10)*10).slice(0,-1)}</text>`}
+  const st=Math.ceil((n1-n0+1)/(w<500?7:14));for(let n=n0;n<=n1;n+=st)o+=`<text x="${X(n)}" y="${h-6}" text-anchor="middle">${n}</text>`;
+  for(const[S,k,f]of[[M,d,3],[L,c,5]])if(S.length){o+=`<polyline points="${S.map(x=>X(x.n)+','+Y(x.ms)).join(' ')}" fill="none" stroke="${k}" stroke-width="${f}" stroke-linejoin="round"/>`;const be=Math.min(...S.map(x=>x.ms));o+=S.map(x=>`<circle cx="${X(x.n)}" cy="${Y(x.ms)}" r="${x.ms==be?7:4}" fill="${x.ms==be?'#ea6bff':k}"><title>Tour ${x.n} : ${fm(x.ms)}</title></circle>`).join('')}
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=o}
+const hms=ms=>{const t=Math.max(0,Math.round(ms/1e3)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
+function tick(){const c=last?.clock;put($('ck'),!c?'':c.text!=null?c.text:hms(c.down?c.ms-(Date.now()-c.at):c.ms+(Date.now()-c.at)))}setInterval(tick,500);
+function empty(){const c=C[$('ci').value];$('lv').hidden=true;$('em').hidden=false;put($('eh'),c[1]?'Aucune séance en cours':'Pas de live trouvé pour ce circuit');put($('ep'),c[1]?'Le classement apparaît ici tout seul dès qu’un groupe entre en piste. En attendant, la démo montre le rendu en course.':'Ce circuit n’a pas de live Apex connu. Si tu as son adresse, elle peut être ajoutée.')}
+const apex=createApex(draw);
+const state=(t,c)=>{put($('st'),t);$('st').className='st '+(c||'')};
+const say=t=>{$('al').hidden=!t;put($('alt'),t||'')};
+function live(){stop();mode='live';apex.reset();last=null;put($('dm'),'Voir la démo');say('');draw({rows:[],fresh:true,title1:'',title2:'',track:'',flag:'',clock:null});
+  const c=C[$('ci').value];if(!c[1]){state('Pas de live','bad');stop=()=>{};return}
+  let bad=0;stop=connect(c[1],d=>apex.feed(d),s=>{state({connexion:'Connexion…',ouvert:'Connecté au circuit',coupe:'Reconnexion…',bloque:'Direct bloqué ici'}[s],s=='ouvert'?'on':s=='connexion'?'':'bad');if(s=='ouvert')bad=0;else if((s=='coupe'&&++bad==2)||s=='bloque')say(framed?'Dans Claude, la connexion au circuit est bloquée. Le direct marchera sur le site hébergé ; ici, regarde la démo.':'Le live du circuit ne répond pas. Nouvel essai automatique.')})}
+function run(){stop();mode='demo';apex.reset();last=null;put($('dm'),'Passer au direct');state('Démo','');say('Démo : course inventée, jouée 5 fois plus vite, avec les vrais noms et un flux au format Apex.');const h=demo(d=>apex.feed(d));h.onend(run);stop=h}
+const framed=/claude/.test(location.hostname)||(()=>{try{return top!==self}catch{return true}})();
+C.forEach((c,i)=>{const o=el('option','',c[0]+(c[1]?'':' (pas de live)'));o.value=i;$('ci').append(o)});
+const z=new Date,td=[z.getFullYear(),z.getMonth()+1,z.getDate()].map(x=>String(x).padStart(2,'0')).join('-');$('ci').value=C.map((c,i)=>[c[2].find(d=>d>=td)||'9',i]).sort()[0][1];
+$('ci').onchange=live;$('dm').onclick=()=>mode=='demo'?live():run();
+function open(id){const w=last?.rows.find(r=>r.id==id);if(!w)return;const n=[w.v.dr?.t,w.first,w.last].filter(Boolean).join(' ');sel={n,id};const cur=els.get(id).who;$('dh').textContent=by(cur)?.n||n;$('dp').textContent='Nom affiché par le circuit : '+n;
+  $('ds').replaceChildren(...[['','Personne de la liste'],...R.map(p=>[p.id,p.n]).sort((a,b)=>a[1].localeCompare(b[1]))].map(([v,t])=>{const o=el('option','',t);o.value=v;return o}));$('ds').value=by(cur)?cur:'';$('dg').showModal()}
+$('ds').onchange=()=>{fix[low(sel.n).trim()]=$('ds').value;store.set('live-noms',fix);draw(last);$('dg').close()};
+$('dc').onclick=()=>$('dg').close();$('px').onclick=()=>$('pa').close();$('pa').onclick=e=>{if(e.target==$('pa'))$('pa').close()};$('pq').onchange=()=>{cmp=$('pq').value;paint();if(cmp)past(cmp)};$('pn').onclick=()=>open(cur);$('pf').onclick=()=>{const c=els.get(cur)?.who;me=me==c?'':c;store.set('live-suivi',me);draw(last)};
+addEventListener('resize',()=>last&&draw(last));
+window.live2t={who,feed:d=>{stop();mode='essai';apex.feed(d)},live:()=>mode='live'};
+framed?run():live();
+</script></body></html>
