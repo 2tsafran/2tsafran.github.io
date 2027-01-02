@@ -31,6 +31,10 @@ function save(){saveAt=0;if(!dirty)return;dirty=false;if(essai){log('Essai : sé
   J.maj=new Date().toISOString();fs.writeFileSync(file,JSON.stringify(J).replaceAll('{"n":','\n{"n":'));const L=JSON.parse(fs.readFileSync(idx));if(!L.includes(day))fs.writeFileSync(idx,JSON.stringify([...L,day].sort()));log(J.seances.length,'séances enregistrées');
   if(env.SANS_GIT)return;const git=(...a)=>execFileSync('git',a,{stdio:'inherit'});
   try{git('add','live/seances');git('commit','-m',`${c.lieu} ${day} : ${J.seances.length} séances`);for(let i=0;;i++)try{git('pull','--rebase');git('push');break}catch(e){if(i==3)throw e}}catch(e){log('Envoi raté, nouvel essai à la prochaine séance');dirty=true}}
-const apex=createApex(seen),stop=connect(c.port,d=>apex.feed(d),s=>log(c.lieu,s));
+// essai : un résumé anonyme par minute pour vérifier que tout est bien lu (jamais de noms)
+if(essai){let n0=0,ord='';const vu=seen;seen=s=>{vu(s);der=s};var der=null;setInterval(()=>{const s=der;if(!s?.rows.length){log('Rien en piste,',msgs,'messages');return}
+  const R=s.rows,o=R.map(r=>r.id).join(),n=f=>R.filter(f).length,ms=x=>/^(\d+:)?\d+\.\d{3}$/.test(x||''),g=R.slice(1).map(r=>r.v.gap?.t||'');
+  log(JSON.stringify({messages:msgs-n0,course:s.race,drapeau:s.flag,chrono:s.clock?1:0,karts:R.length,tours:R.map(r=>r.v.tlp?.t||r.laps.size).join(' '),dernier:n(r=>ms(r.v.llp?.t)),meilleur:n(r=>ms(r.v.blp?.t)),meilleurTour:R.map(r=>r.v.blp?.t).filter(ms).sort()[0]||'',ecarts:g.slice(0,4),toursLus:n(r=>r.laps.size),passages:n(r=>r.pass),ordreChange:!!ord&&ord!=o,colonnes:Object.keys(R[0].v).join(' ')}));n0=msgs;ord=o},6e4)}
+const apex=createApex(s=>seen(s)),stop=connect(c.port,d=>apex.feed(d),s=>log(c.lieu,s));
 const t=setInterval(()=>{if(saveAt&&Date.now()>=saveAt)save()},1000);
 setTimeout(()=>{clearInterval(t);stop();save();log('Fin,',msgs,'messages reçus');process.exit(msgs||!essai?0:1)},(+env.MINUTES||340)*6e4);
