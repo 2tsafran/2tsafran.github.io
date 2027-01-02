@@ -1,0 +1,20 @@
+name: Essai de la page live
+on:
+  workflow_dispatch:
+    inputs:
+      circuit: {description: Circuit (valeur du menu), default: ''}
+      minutes: {description: Durée en minutes, default: '8'}
+permissions: {contents: read}
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: mkdir -p /tmp/outils && cd /tmp/outils && npm init -y >/dev/null && npm i --no-audit --no-fund --ignore-scripts puppeteer-core@24
+      - run: node robot/page.mjs
+        env:
+          OUTILS: /tmp/outils/package.json
+          CIRCUIT: ${{ inputs.circuit }}
+          MINUTES: ${{ inputs.minutes }}
